@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h1 class="titulo-pagina">Buscar servicios</h1>
+<p class="subtitulo">Veterinarias, peluquerías y más para tu mascota.</p>
+<form class="buscador my-4" style="box-shadow: var(--sombra);">
+  <i class="bi bi-search"></i>
+  <input name="buscar" value="{{ buscar }}" placeholder="Buscar veterinaria, peluquería...">
+  <button class="btn btn-verde btn-sm">Buscar</button>
+</form>
+{% if buscar %}<p class="pequeno">Resultados para "<b>{{ buscar }}</b>" · <a href="{% url 'servicios' %}">Limpiar</a></p>{% endif %}
+<div class="row g-3">
+  {% for s in lista %}
+  <div class="col-sm-6 col-lg-4">{% include '_tarjeta_servicio.html' %}</div>
+  {% empty %}
+  <div class="col-12"><div class="vacio"><i class="bi bi-search"></i>No se encontraron servicios.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

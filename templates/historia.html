@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block contenido %}
+{% if form %}
+  <a class="small fw-semibold" href="{% url 'solicitudes' %}"><i class="bi bi-arrow-left"></i> Volver a solicitudes</a>
+{% else %}
+  <a class="small fw-semibold" href="{% url 'mascotas' %}"><i class="bi bi-arrow-left"></i> Volver a mis mascotas</a>
+{% endif %}
+
+<div class="tarjeta d-flex flex-wrap align-items-center gap-3 my-3">
+  {% with m=mascota %}<div class="avatar avatar-grande">{% include '_mascota_emoji.html' %}</div>{% endwith %}
+  <div class="flex-grow-1">
+    <h1 class="titulo-pagina mb-0">Historia clínica de {{ mascota.nombre }}</h1>
+    <div class="pequeno"><i class="bi bi-person"></i> {{ mascota.dueno.username }} · {{ mascota.tipo }} · {{ mascota.edad }} año{{ mascota.edad|pluralize }}</div>
+  </div>
+  {% if form %}<span class="estado estado-Aceptada">Perfil veterinario</span>{% endif %}
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="tarjeta mb-3">
+      <h5 class="titulo-seccion"><i class="bi bi-shield-check"></i> Vacunas</h5>
+      {% for d in datos %}{% if d.tipo == 'Vacuna' %}
+      <div class="fila-dato"><span>{{ d.nombre }}{% if d.detalle %} · {{ d.detalle }}{% endif %}</span><span>{{ d.fecha|date:"d M Y" }}</span></div>
+      {% endif %}{% endfor %}
+    </div>
+    <div class="tarjeta mb-3">
+      <h5 class="titulo-seccion"><i class="bi bi-capsule"></i> Medicamentos</h5>
+      {% for d in datos %}{% if d.tipo == 'Medicamento' %}
+      <div class="fila-dato"><span>{{ d.nombre }}</span><span>{{ d.detalle|default:d.fecha }}</span></div>
+      {% endif %}{% endfor %}
+    </div>
+    {% if not datos %}<div class="vacio"><i class="bi bi-clipboard2"></i>Sin registros todavía.</div>{% endif %}
+  </div>
+
+  {% if form %}
+  <div class="col-lg-4">
+    <div class="tarjeta tarjeta-sombra">
+      <h5 class="titulo-seccion"><i class="bi bi-plus-circle"></i> Agregar registro</h5>
+      <p class="pequeno">Registra una vacuna o un medicamento.</p>
+      <form method="post" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-verde w-100">Guardar</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

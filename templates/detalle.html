@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<a class="small fw-semibold" href="{% url 'servicios' %}"><i class="bi bi-arrow-left"></i> Volver a servicios</a>
+<div class="row g-4 mt-1">
+  <div class="col-lg-8">
+    {% with s=servicio %}
+    <div class="imagen-servicio imagen-grande mb-4"><i class="bi {% include '_icono_servicio.html' %}"></i></div>
+    {% endwith %}
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+      <h1 class="titulo-pagina">{{ servicio.nombre }}</h1>
+      <span class="precio fs-6">${{ servicio.precio|floatformat:"0g" }}</span>
+    </div>
+    <p class="subtitulo">{{ servicio.descripcion }}</p>
+    <div class="tarjeta">
+      <div class="fila-dato"><span><i class="bi bi-shop me-2"></i>Proveedor</span><span>{{ servicio.proveedor.username }}</span></div>
+      <div class="fila-dato"><span><i class="bi bi-clock me-2"></i>Horario</span><span>{{ servicio.horario }}</span></div>
+      <div class="fila-dato"><span><i class="bi bi-cash me-2"></i>Precio</span><span>${{ servicio.precio|floatformat:"0g" }}</span></div>
+    </div>
+  </div>
+  {% if form %}
+  <div class="col-lg-4">
+    <div class="tarjeta tarjeta-sombra" style="position: sticky; top: 90px;">
+      <h5 class="titulo-seccion"><i class="bi bi-calendar-plus"></i> Solicitar reserva</h5>
+      <p class="pequeno">Envía tu solicitud y el proveedor la confirmará.</p>
+      <form method="post" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-verde w-100">Confirmar solicitud</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

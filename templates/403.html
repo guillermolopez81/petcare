@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<div class="vacio mx-auto mt-4" style="max-width: 520px;">
+  <i class="bi bi-shield-lock"></i>
+  <h4 class="mt-2">No tienes acceso a esta página</h4>
+  <p>Esta sección es para otro tipo de usuario.</p>
+  <a class="btn btn-verde btn-sm" href="{% url 'inicio' %}">Volver al inicio</a>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h1 class="titulo-pagina">Mis mascotas</h1>
+<p class="subtitulo mb-4">Registra tus mascotas y consulta su historia clínica.</p>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="row g-3">
+      {% for m in lista %}
+      <div class="col-sm-6">
+        <div class="tarjeta tarjeta-hover text-center h-100">
+          <div class="avatar avatar-grande mx-auto mb-2">{% include '_mascota_emoji.html' %}</div>
+          <h5 class="mb-0">{{ m.nombre }}</h5>
+          <p class="pequeno">{{ m.tipo }} · {{ m.edad }} año{{ m.edad|pluralize }}</p>
+          <a class="btn btn-suave btn-sm w-100" href="{% url 'historia' m.id %}"><i class="bi bi-clipboard2-pulse"></i> Historia clínica</a>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12"><div class="vacio"><i class="bi bi-heart"></i>No tienes mascotas todavía.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="tarjeta tarjeta-sombra">
+      <h5 class="titulo-seccion"><i class="bi bi-plus-circle"></i> Registrar mascota</h5>
+      <form method="post" class="formulario mt-3">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-verde w-100">Guardar mascota</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

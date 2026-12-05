@@ -1,0 +1,12 @@
+# configuracion de la cobertura de pruebas
+[run]
+source = core, petcare
+omit =
+    */migrations/*
+    core/tests.py
+    manage.py
+
+[report]
+# si la cobertura baja del 85 % el comando falla (umbral pedido en clase)
+fail_under = 85
+show_missing = True

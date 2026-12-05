@@ -1,0 +1,1 @@
+{% if 'peluquer' in s.nombre|lower or 'baño' in s.nombre|lower %}bi-scissors{% elif 'vacun' in s.nombre|lower %}bi-capsule{% elif 'urgenc' in s.nombre|lower %}bi-hospital{% else %}bi-heart-pulse{% endif %}

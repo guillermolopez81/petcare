@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% comment %} plantilla para login y registro (sin sesion iniciada) {% endcomment %}
+{% block publico %}
+<div class="acceso">
+  <div class="acceso-lado">
+    <span class="logo"><span class="logo-icono"><i class="bi bi-heart-pulse-fill"></i></span>PetCare</span>
+    <div style="max-width: 420px; position: relative; z-index: 1;">
+      <h1 class="display-6 mb-3">Todo el cuidado de tu mascota en un solo lugar</h1>
+      <p class="mb-4" style="opacity: .85;">Encuentra veterinarias, pide citas y lleva el control de vacunas y medicamentos.</p>
+      <div class="beneficio"><i class="bi bi-search"></i><div><b>Busca servicios</b><br><small style="opacity: .8;">Veterinarias y peluquerías cerca de ti.</small></div></div>
+      <div class="beneficio"><i class="bi bi-calendar-check"></i><div><b>Reserva en minutos</b><br><small style="opacity: .8;">Y recibe un recordatorio antes de la cita.</small></div></div>
+      <div class="beneficio"><i class="bi bi-clipboard2-pulse"></i><div><b>Historia clínica</b><br><small style="opacity: .8;">Vacunas y medicamentos siempre a la mano.</small></div></div>
+    </div>
+    <small style="opacity: .7;">Proyecto académico · Análisis y diseño de sistemas</small>
+  </div>
+  <div class="acceso-form">
+    <div style="width: 100%; max-width: 400px;">
+      {% block formulario %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

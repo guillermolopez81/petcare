@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h1 class="titulo-pagina">Mis reservas</h1>
+<p class="subtitulo mb-4">Consulta el estado de tus solicitudes.</p>
+<div style="max-width: 860px;">
+  {% for r in lista %}
+  <div class="tarjeta tarjeta-hover d-flex flex-wrap gap-3 align-items-center mb-3">
+    <div class="fecha-bloque"><span class="dia">{{ r.fecha|date:"d" }}</span><span class="mes">{{ r.fecha|date:"M" }}</span></div>
+    <div class="flex-grow-1">
+      <div class="fw-bold">{{ r.servicio }}</div>
+      <div class="pequeno"><i class="bi bi-heart"></i> {{ r.mascota }} · <i class="bi bi-clock"></i> {{ r.fecha|date:"g:i a" }}</div>
+      {% if r.motivo %}<div class="pequeno text-danger mt-1"><i class="bi bi-info-circle"></i> {{ r.motivo }}</div>{% endif %}
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      {% if r.recordatorio_enviado and r.estado == 'Aceptada' %}<span class="estado estado-Pendiente">Cita próxima</span>{% endif %}
+      <span class="estado estado-{{ r.estado }}">{{ r.estado }}</span>
+      {% if r.estado == 'Pendiente' or r.estado == 'Aceptada' %}
+      <form method="post" action="{% url 'cancelar_reserva' r.id %}">
+        {% csrf_token %}<button class="btn btn-peligro btn-sm">Cancelar</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  {% empty %}
+  <div class="vacio"><i class="bi bi-calendar-x"></i>No tienes reservas.<br><a class="btn btn-verde btn-sm mt-3" href="{% url 'servicios' %}">Buscar servicios</a></div>
+  {% endfor %}
+</div>
+{% endblock %}

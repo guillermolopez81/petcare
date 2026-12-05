@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block contenido %}
+{% if perfil.rol == 'proveedor' %}
+<div class="portada mb-4">
+  <p class="mb-1 fw-semibold" style="opacity: .85;">Panel del proveedor</p>
+  <h1 class="mb-2">Hola, {{ user.username }}</h1>
+  <p class="subtitulo mb-0">Este es el resumen de tus servicios de hoy.</p>
+</div>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="tarjeta h-100">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div><p class="pequeno mb-1">Solicitudes pendientes</p><div class="numero">{{ pendientes }}</div></div>
+        <span class="icono-redondo"><i class="bi bi-hourglass-split"></i></span>
+      </div>
+      <a class="btn btn-verde btn-sm" href="{% url 'solicitudes' %}">Revisar solicitudes</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="tarjeta h-100">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div><p class="pequeno mb-1">Servicios publicados</p><div class="numero">{{ total_servicios }}</div></div>
+        <span class="icono-redondo"><i class="bi bi-briefcase"></i></span>
+      </div>
+      <a class="btn btn-borde btn-sm" href="{% url 'mis_servicios' %}">Gestionar servicios</a>
+    </div>
+  </div>
+</div>
+
+{% else %}
+<div class="portada mb-4">
+  <h1 class="mb-1">Hola, {{ user.username }} 👋</h1>
+  <p class="subtitulo mb-4">¿Qué necesita tu mascota hoy?</p>
+  <form action="{% url 'servicios' %}" class="buscador">
+    <i class="bi bi-search"></i>
+    <input name="buscar" placeholder="Buscar veterinaria, peluquería...">
+    <button class="btn btn-verde btn-sm">Buscar</button>
+  </form>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="titulo-seccion mb-0"><i class="bi bi-calendar-heart"></i> Próximas citas</h5>
+  <a class="small fw-semibold" href="{% url 'mis_reservas' %}">Ver todas</a>
+</div>
+<div class="row g-3 mb-4">
+  {% for r in proximas %}
+  <div class="col-md-6 col-xl-4">
+    <div class="tarjeta d-flex align-items-center gap-3 py-3">
+      <div class="fecha-bloque"><span class="dia">{{ r.fecha|date:"d" }}</span><span class="mes">{{ r.fecha|date:"M" }}</span></div>
+      <div class="flex-grow-1">
+        <div class="fw-semibold">{{ r.servicio }}</div>
+        <div class="pequeno">{{ r.mascota }} · {{ r.fecha|date:"g:i a" }}</div>
+      </div>
+      <span class="estado estado-{{ r.estado }}">{{ r.estado }}</span>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="vacio py-4"><i class="bi bi-calendar"></i>No tienes citas próximas.</div></div>
+  {% endfor %}
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="titulo-seccion mb-0"><i class="bi bi-geo-alt"></i> Servicios cercanos</h5>
+  <a class="small fw-semibold" href="{% url 'servicios' %}">Ver todos</a>
+</div>
+<div class="row g-3">
+  {% for s in servicios %}
+  <div class="col-sm-6 col-lg-4">{% include '_tarjeta_servicio.html' %}</div>
+  {% empty %}
+  <div class="col-12"><div class="vacio"><i class="bi bi-shop"></i>Todavía no hay servicios publicados.</div></div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h1 class="titulo-pagina">Mis servicios</h1>
+<p class="subtitulo mb-4">Publica y edita los servicios que ofreces.</p>
+<div class="row g-4">
+  <div class="col-lg-7">
+    {% for s in lista %}
+    <div class="tarjeta tarjeta-hover d-flex align-items-center gap-3 mb-3">
+      <span class="icono-redondo"><i class="bi {% include '_icono_servicio.html' %}"></i></span>
+      <div class="flex-grow-1">
+        <div class="fw-bold">{{ s.nombre }}</div>
+        <div class="pequeno"><i class="bi bi-clock"></i> {{ s.horario }}</div>
+      </div>
+      <span class="precio">${{ s.precio|floatformat:"0g" }}</span>
+      <a class="btn btn-borde btn-sm" href="{% url 'editar_servicio' s.id %}"><i class="bi bi-pencil"></i> Editar</a>
+    </div>
+    {% empty %}
+    <div class="vacio"><i class="bi bi-briefcase"></i>Todavía no tienes servicios.</div>
+    {% endfor %}
+  </div>
+  <div class="col-lg-5">
+    <div class="tarjeta tarjeta-sombra">
+      <h5 class="titulo-seccion"><i class="bi bi-plus-circle"></i> {% if form.instance.id %}Editar servicio{% else %}Nuevo servicio{% endif %}</h5>
+      <form method="post" class="formulario mt-3">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-verde w-100">Guardar servicio</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

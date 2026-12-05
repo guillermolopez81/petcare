@@ -1,0 +1,11 @@
+{% extends 'acceso.html' %}
+{% block formulario %}
+<h2 class="mb-1">{{ titulo }}</h2>
+<p class="subtitulo mb-4">Elige si eres dueño de mascota o proveedor de servicios.</p>
+<form method="post" class="formulario">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-verde w-100 py-2">Crear cuenta</button>
+</form>
+<p class="text-center small mt-4 mb-0 subtitulo">¿Ya tienes cuenta? <a class="fw-semibold" href="{% url 'login' %}">Inicia sesión</a></p>
+{% endblock %}

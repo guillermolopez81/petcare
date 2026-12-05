@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h1 class="titulo-pagina">Solicitudes recibidas</h1>
+<p class="subtitulo mb-4">Revisa las reservas que piden los propietarios.</p>
+<div style="max-width: 960px;">
+  {% for r in lista %}
+  <div class="tarjeta mb-3">
+    <div class="d-flex flex-wrap gap-3 align-items-center">
+      <div class="fecha-bloque"><span class="dia">{{ r.fecha|date:"d" }}</span><span class="mes">{{ r.fecha|date:"M" }}</span></div>
+      <div class="flex-grow-1">
+        <div class="fw-bold">{{ r.mascota }} · {{ r.servicio }}</div>
+        <div class="pequeno"><i class="bi bi-person"></i> {{ r.mascota.dueno.username }} · <i class="bi bi-clock"></i> {{ r.fecha|date:"g:i a" }}</div>
+      </div>
+      <span class="estado estado-{{ r.estado }}">{{ r.estado }}</span>
+      {% if r.estado == 'Pendiente' or r.estado == 'Aceptada' %}
+        <a class="btn btn-suave btn-sm" href="{% url 'historia' r.mascota.id %}"><i class="bi bi-clipboard2-pulse"></i> Historia</a>
+      {% endif %}
+    </div>
+    {% if r.estado == 'Pendiente' %}
+    <form method="post" action="{% url 'responder' r.id %}" class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+      {% csrf_token %}
+      <input class="campo flex-grow-1" name="motivo" placeholder="Motivo si la rechazas (opcional)" style="width: auto; min-width: 200px;">
+      <button class="btn btn-peligro btn-sm" name="accion" value="rechazar"><i class="bi bi-x-lg"></i> Rechazar</button>
+      <button class="btn btn-verde btn-sm" name="accion" value="aceptar"><i class="bi bi-check-lg"></i> Aceptar</button>
+    </form>
+    {% endif %}
+  </div>
+  {% empty %}
+  <div class="vacio"><i class="bi bi-inbox"></i>No hay solicitudes por ahora.</div>
+  {% endfor %}
+</div>
+{% endblock %}
