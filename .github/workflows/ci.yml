@@ -7,6 +7,8 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
+  # permite ejecutarlo a mano desde la pestana Actions
+  workflow_dispatch:
 
 jobs:
   pruebas:
