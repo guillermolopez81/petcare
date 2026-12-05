@@ -9,7 +9,7 @@
       <div class="fecha-bloque"><span class="dia">{{ r.fecha|date:"d" }}</span><span class="mes">{{ r.fecha|date:"M" }}</span></div>
       <div class="flex-grow-1">
         <div class="fw-bold">{{ r.mascota }} · {{ r.servicio }}</div>
-        <div class="pequeno"><i class="bi bi-person"></i> {{ r.mascota.dueno.username }} · <i class="bi bi-clock"></i> {{ r.fecha|date:"g:i a" }}</div>
+        <div class="pequeno"><i class="bi bi-person"></i> {{ r.mascota.dueno.first_name|default:r.mascota.dueno.username }} · <i class="bi bi-clock"></i> {{ r.fecha|date:"g:i a" }}</div>
       </div>
       <span class="estado estado-{{ r.estado }}">{{ r.estado }}</span>
       {% if r.estado == 'Pendiente' or r.estado == 'Aceptada' %}

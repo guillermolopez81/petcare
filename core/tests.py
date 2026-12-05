@@ -99,3 +99,12 @@ class PetCareTest(TestCase):
         self.assertEqual(User.objects.filter(username__in=['actividad3@yo.com', 'admin@yao.com']).count(), 2)
         self.assertTrue(User.objects.get(username='admin@yao.com').is_superuser)
         self.assertTrue(self.client.login(username='actividad3@yo.com', password='Usuario2026*'))
+
+    def test_cargar_datos_demo(self):
+        call_command('cargar_datos_demo')
+        call_command('cargar_datos_demo')  # se puede repetir sin duplicar
+        self.assertEqual(Servicio.objects.filter(proveedor__username='patitas@yo.com').count(), 2)
+        self.assertEqual(Mascota.objects.filter(dueno__username='actividad3@yo.com').count(), 2)
+        self.assertEqual(Reserva.objects.filter(mascota__dueno__username='actividad3@yo.com').count(), 5)
+        self.assertTrue(self.client.login(username='laura@yo.com', password='Demo2026*'))
+        self.assertContains(self.client.get('/reservas/'), 'Pendiente')

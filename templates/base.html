@@ -28,9 +28,9 @@
         {% endif %}
       </div>
       <div class="usuario">
-        <span class="avatar">{{ user.username|first }}</span>
+        <span class="avatar">{{ user.first_name|default:user.username|first }}</span>
         <div class="d-none d-lg-block lh-sm">
-          <div class="fw-semibold small">{{ user.username }}</div>
+          <div class="fw-semibold small">{{ user.first_name|default:user.username }}</div>
           <div class="pequeno">{% if user.perfil.rol == 'proveedor' %}Proveedor{% else %}Dueño de mascota{% endif %}</div>
         </div>
         <form method="post" action="{% url 'logout' %}">

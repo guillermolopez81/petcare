@@ -3,7 +3,7 @@
 {% if perfil.rol == 'proveedor' %}
 <div class="portada mb-4">
   <p class="mb-1 fw-semibold" style="opacity: .85;">Panel del proveedor</p>
-  <h1 class="mb-2">Hola, {{ user.username }}</h1>
+  <h1 class="mb-2">Hola, {{ user.first_name|default:user.username }}</h1>
   <p class="subtitulo mb-0">Este es el resumen de tus servicios de hoy.</p>
 </div>
 <div class="row g-3">
@@ -29,7 +29,7 @@
 
 {% else %}
 <div class="portada mb-4">
-  <h1 class="mb-1">Hola, {{ user.username }} 👋</h1>
+  <h1 class="mb-1">Hola, {{ user.first_name|default:user.username }} 👋</h1>
   <p class="subtitulo mb-4">¿Qué necesita tu mascota hoy?</p>
   <form action="{% url 'servicios' %}" class="buscador">
     <i class="bi bi-search"></i>

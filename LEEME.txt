@@ -1,0 +1,273 @@
+=====================================================================
+  PETCARE - Gestión de servicios para mascotas
+  Proyecto final de Análisis y diseño de sistemas
+=====================================================================
+
+PetCare es una aplicación web donde:
+  - El dueño de la mascota se registra, registra sus mascotas, busca
+    servicios (veterinarias, peluquerías), pide citas, las cancela y
+    ve la historia clínica (vacunas y medicamentos).
+  - El proveedor publica sus servicios, acepta o rechaza las
+    solicitudes y registra vacunas y medicamentos.
+  - El sistema envía un recordatorio 24 horas antes de cada cita.
+
+Tecnologías que usamos:
+  - Python con Django (la lógica y la base de datos)
+  - HTML, CSS y Bootstrap (las pantallas, se adaptan al celular)
+  - SQLite (base de datos en un archivo, no hay que instalar nada)
+  - coverage (para medir qué tanto del código cubren las pruebas)
+  - Git y GitHub Actions (control de versiones e integración continua)
+
+
+---------------------------------------------------------------------
+1. QUÉ HAY QUE TENER INSTALADO
+---------------------------------------------------------------------
+
+  - Python 3.10 o más nuevo. Para ver la versión:
+        Mac:      python3 --version
+        Windows:  python --version
+    Si no lo tienen, se descarga de https://www.python.org
+    (en Windows marcar la casilla "Add Python to PATH" al instalar).
+
+  - Git (solo si van a trabajar con el repositorio):
+        git --version
+
+  - Internet la primera vez, para instalar Django y para que carguen
+    Bootstrap, los íconos y la letra de las pantallas.
+
+
+---------------------------------------------------------------------
+2. CÓMO SE INICIA EN LA MÁQUINA LOCAL (solo la primera vez)
+---------------------------------------------------------------------
+
+  a) Descomprimir el zip y abrir una terminal dentro de la carpeta
+     "petcare" (donde está el archivo manage.py).
+
+        cd ruta/donde/quedo/petcare
+
+  b) Crear el entorno virtual. Es una carpeta "venv" donde se
+     instalan las librerías solo para este proyecto.
+
+        Mac / Linux:  python3 -m venv venv
+        Windows:      python -m venv venv
+
+  c) Activar el entorno virtual. Se sabe que quedó activo porque la
+     línea de la terminal empieza con (venv).
+
+        Mac / Linux:  source venv/bin/activate
+        Windows:      venv\Scripts\activate
+
+  d) Instalar las librerías:
+
+        pip install -r requirements.txt
+
+  e) Crear la base de datos (crea el archivo db.sqlite3):
+
+        python manage.py migrate
+
+  f) Cargar los datos de ejemplo (usuarios, servicios, mascotas,
+     reservas y vacunas):
+
+        python manage.py cargar_datos_demo
+
+
+---------------------------------------------------------------------
+3. CÓMO SE CORRE (cada vez que lo quieran usar)
+---------------------------------------------------------------------
+
+  Dentro de la carpeta petcare:
+
+        Mac / Linux:  source venv/bin/activate
+        Windows:      venv\Scripts\activate
+
+        python manage.py runserver
+
+  Abrir en el navegador:  http://127.0.0.1:8000
+  Para apagar el servidor: Ctrl + C en la terminal.
+
+  OJO:
+  - Si sale "command not found: python" o "No module named django",
+    es porque no activaron el entorno virtual (paso de arriba).
+  - No borren la carpeta venv mientras el servidor está encendido.
+  - Los comandos se ejecutan DENTRO de la carpeta petcare, si no
+    sale que no encuentra manage.py.
+
+
+---------------------------------------------------------------------
+4. USUARIOS DE EJEMPLO
+---------------------------------------------------------------------
+
+  En la pantalla de inicio se escribe el CORREO en el campo "Usuario".
+  Son solo para probar en el computador, no para publicar.
+
+  Usuario               Contraseña     Rol
+  --------------------  -------------  ------------------------------
+  actividad3@yo.com     Usuario2026*   Dueño de mascota (Firulais y Garfield)
+  admin@yao.com         Admin2026*     Administrador y proveedor
+                                       (también entra a /admin/)
+  laura@yo.com          Demo2026*      Dueña (Luna y Copito)
+  andres@yo.com         Demo2026*      Dueño (Toby y Kiwi)
+  vet.amigos@yo.com     Demo2026*      Proveedor (Veterinaria Amigos)
+  patitas@yo.com        Demo2026*      Proveedor (Peluquería Patitas)
+  vet24@yo.com          Demo2026*      Proveedor (Vet 24 Horas)
+
+  Recorrido sugerido para mostrarlo:
+    1. Entrar como actividad3@yo.com, buscar "Veterinaria", abrir el
+       detalle y pedir una cita para Firulais.
+    2. Ver "Mis reservas": aparece Pendiente.
+    3. Cerrar sesión, entrar como vet.amigos@yo.com, ir a
+       "Solicitudes" y aceptarla. Abrir "Historia" y agregar una vacuna.
+    4. Volver a entrar como actividad3@yo.com: la cita sale Aceptada
+       y la vacuna aparece en la historia clínica.
+
+  Si quieren dejar los datos como al principio (y las citas con fechas
+  cercanas a hoy), vuelvan a ejecutar:
+
+        python manage.py cargar_datos_demo
+
+  Para crear su propio usuario: botón "Regístrate" en la pantalla de
+  inicio y escoger si es dueño o proveedor.
+
+
+---------------------------------------------------------------------
+5. PRUEBAS Y COBERTURA (mínimo 85 %)
+---------------------------------------------------------------------
+
+  Con el entorno virtual activo:
+
+        coverage run manage.py test
+        coverage report
+
+  Deben pasar todas las pruebas (sale "OK") y la cobertura debe ser
+  igual o mayor a 85 %. Esto está configurado en el archivo
+  .coveragerc: si baja del 85 %, el comando coverage report falla.
+  Hoy la cobertura está en 98 %.
+
+  Las pruebas están en core/tests.py y revisan: registro, permisos
+  por rol, reservar y cancelar, aceptar y rechazar, historia clínica,
+  no reservar en fechas pasadas, recordatorios y datos de ejemplo.
+
+
+---------------------------------------------------------------------
+6. RECORDATORIOS DE CITAS
+---------------------------------------------------------------------
+
+        python manage.py recordatorios
+
+  Busca las citas aceptadas de las próximas 24 horas y manda el
+  correo. En este proyecto el correo sale en la terminal (no se
+  manda de verdad). En un servidor real se programaría con cron
+  para que corra solo cada hora.
+
+
+---------------------------------------------------------------------
+7. GIT: CÓMO TRABAJAMOS EN EQUIPO
+---------------------------------------------------------------------
+
+  El zip ya trae el repositorio (carpeta oculta .git) con dos ramas:
+    - main     -> la versión que se entrega
+    - develop  -> donde se va uniendo el trabajo del equipo
+
+  Ver en qué rama estoy y qué cambié:
+
+        git status
+        git branch
+
+  Configurar su nombre (una sola vez por computador):
+
+        git config --global user.name "Su Nombre"
+        git config --global user.email "su_correo@ejemplo.com"
+
+  Subirlo a GitHub (lo hace UNO del grupo, una sola vez):
+    1. En github.com crear un repositorio vacío llamado petcare
+       (sin README ni .gitignore).
+    2. En la carpeta petcare:
+
+        git remote add origin https://github.com/USUARIO/petcare.git
+        git push -u origin main develop
+
+    3. En Settings -> Collaborators agregar a los compañeros.
+
+  Los demás lo descargan con:
+
+        git clone https://github.com/USUARIO/petcare.git
+
+  Flujo para hacer un cambio:
+
+        git switch develop
+        git pull
+        git switch -c feature/nombre-del-cambio
+        (hacer los cambios y probar)
+        git add .
+        git commit -m "Explicación corta del cambio"
+        git push -u origin feature/nombre-del-cambio
+
+    Luego en GitHub se abre un "Pull request" hacia develop, otro
+    compañero lo revisa y, si el CI sale en verde, se une (merge).
+    Cuando todo esté listo para entregar se une develop en main.
+
+  Integración continua (CI):
+    El archivo .github/workflows/ci.yml hace que GitHub, en cada push
+    o pull request a main o develop, revise el proyecto, corra las
+    pruebas y valide la cobertura mínima de 85 %. El resultado se ve
+    en la pestaña "Actions": verde = todo bien, rojo = algo falló y
+    no se debe unir ni desplegar.
+
+
+---------------------------------------------------------------------
+8. CÓMO ESTÁ ORGANIZADO EL CÓDIGO
+---------------------------------------------------------------------
+
+  petcare/
+    manage.py              -> desde aquí se ejecutan los comandos
+    requirements.txt       -> librerías que hay que instalar
+    .coveragerc            -> configuración de cobertura (85 %)
+    .gitignore             -> archivos que Git no debe subir
+    .github/workflows/     -> pipeline de integración continua
+    petcare/settings.py    -> configuración de Django
+    petcare/urls.py        -> las direcciones (URL) de cada página
+    core/models.py         -> las tablas: Perfil, Mascota, Servicio,
+                              Reserva y Registro (vacunas/medicamentos)
+    core/views.py          -> la lógica de cada página y los permisos
+    core/forms.py          -> los formularios y sus validaciones
+    core/tests.py          -> las pruebas automáticas
+    core/management/commands/
+       recordatorios.py        -> recordatorio de 24 horas
+       crear_usuarios_demo.py  -> los dos usuarios principales
+       cargar_datos_demo.py    -> todos los datos de ejemplo
+    templates/             -> las pantallas en HTML
+    static/css/petcare.css -> colores y estilos
+
+  Requisitos funcionales y dónde están:
+    RF01-RF02 registro e inicio de sesión  -> views.registro, login
+    RF03      registrar mascota            -> views.mascotas
+    RF04      gestionar servicios          -> views.mis_servicios
+    RF05/RF08 buscar y ver servicio        -> views.servicios, detalle_servicio
+    RF06      solicitar reserva            -> views.detalle_servicio
+    RF07      consultar reservas           -> views.mis_reservas
+    RF09/RF12 ver, aceptar o rechazar      -> views.solicitudes, responder
+    RF10      cancelar reserva             -> views.cancelar_reserva
+    RF11      vacunas y medicamentos       -> views.historia
+    RF13      recordatorio 24 horas        -> comando recordatorios
+
+
+---------------------------------------------------------------------
+9. PROBLEMAS COMUNES
+---------------------------------------------------------------------
+
+  "No such file or directory: requirements.txt" o "manage.py"
+     -> No están dentro de la carpeta petcare. Hagan cd petcare.
+
+  "command not found: python" (Mac)
+     -> Activen el entorno virtual o usen python3.
+
+  "That port is already in use"
+     -> Ya hay un servidor encendido. Apáguenlo con Ctrl + C o usen
+        otro puerto: python manage.py runserver 8001
+
+  "A server error occurred"
+     -> Revisen la terminal del servidor. Si borraron la carpeta venv,
+        créenla otra vez (pasos 2b a 2d).
+
+  La página se ve sin colores
+     -> No hay internet: Bootstrap y los íconos se cargan de la web.

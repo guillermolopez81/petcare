@@ -5,9 +5,9 @@ from core.models import Perfil
 
 # usuarios de ejemplo para mostrar el proyecto (solo para uso local)
 USUARIOS = [
-    # correo, clave, rol, es administrador
-    ('actividad3@yo.com', 'Usuario2026*', 'dueno', False),
-    ('admin@yao.com', 'Admin2026*', 'proveedor', True),
+    # correo, nombre, clave, rol, es administrador
+    ('actividad3@yo.com', 'Guillermo', 'Usuario2026*', 'dueno', False),
+    ('admin@yao.com', 'Administrador', 'Admin2026*', 'proveedor', True),
 ]
 
 
@@ -15,9 +15,10 @@ class Command(BaseCommand):
     help = 'Crea un usuario dueño y un administrador de ejemplo'
 
     def handle(self, *args, **options):
-        for correo, clave, rol, es_admin in USUARIOS:
+        for correo, nombre, clave, rol, es_admin in USUARIOS:
             # el usuario se llama igual que el correo para entrar con el correo
             usuario, creado = User.objects.get_or_create(username=correo, defaults={'email': correo})
+            usuario.first_name = nombre
             usuario.set_password(clave)
             usuario.is_staff = es_admin
             usuario.is_superuser = es_admin
