@@ -93,6 +93,10 @@ Tecnologías que usamos:
     sale que no encuentra manage.py.
 
 
+  PUBLICARLO EN INTERNET: ver el archivo DESPLIEGUE.txt
+  (PythonAnywhere, cuenta gratuita).
+
+
 ---------------------------------------------------------------------
 4. USUARIOS DE EJEMPLO
 ---------------------------------------------------------------------
@@ -104,7 +108,9 @@ Tecnologías que usamos:
   --------------------  -------------  ------------------------------
   actividad3@yo.com     Usuario2026*   Dueño de mascota (Firulais y Garfield)
   admin@yao.com         Admin2026*     Administrador y proveedor
-                                       (también entra a /admin/)
+                                       (también entra a /admin/).
+                                       En el servidor publicado su
+                                       clave es otra (DESPLIEGUE.txt)
   laura@yo.com          Demo2026*      Dueña (Luna y Copito)
   andres@yo.com         Demo2026*      Dueño (Toby y Kiwi)
   vet.amigos@yo.com     Demo2026*      Proveedor (Veterinaria Amigos)

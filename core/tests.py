@@ -1,8 +1,10 @@
+import os
 from datetime import timedelta
+from unittest import mock
 
 from django.contrib.auth.models import User
 from django.core import mail
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.test import TestCase
 from django.utils import timezone
 
@@ -99,6 +101,16 @@ class PetCareTest(TestCase):
         self.assertEqual(User.objects.filter(username__in=['actividad3@yo.com', 'admin@yao.com']).count(), 2)
         self.assertTrue(User.objects.get(username='admin@yao.com').is_superuser)
         self.assertTrue(self.client.login(username='actividad3@yo.com', password='Usuario2026*'))
+
+    def test_clave_admin_en_servidor(self):
+        with mock.patch.dict('os.environ', {'DJANGO_DEBUG': '0', 'PETCARE_CLAVE_ADMIN': 'OtraClave2026*'}):
+            call_command('crear_usuarios_demo')
+        self.assertTrue(self.client.login(username='admin@yao.com', password='OtraClave2026*'))
+        self.assertFalse(self.client.login(username='admin@yao.com', password='Admin2026*'))
+        with mock.patch.dict('os.environ', {'DJANGO_DEBUG': '0'}):
+            os.environ.pop('PETCARE_CLAVE_ADMIN', None)
+            with self.assertRaises(CommandError):
+                call_command('crear_usuarios_demo')
 
     def test_cargar_datos_demo(self):
         call_command('cargar_datos_demo')

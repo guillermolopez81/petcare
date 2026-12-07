@@ -1,0 +1,148 @@
+=====================================================================
+  PETCARE - CÓMO PUBLICARLO EN PYTHONANYWHERE (cuenta gratuita)
+=====================================================================
+
+Al final la aplicación queda en:  https://USUARIO.pythonanywhere.com
+(USUARIO es el nombre de usuario que escojan en PythonAnywhere).
+
+En todos los pasos cambien USUARIO por ese nombre.
+
+
+---------------------------------------------------------------------
+1. CREAR LA CUENTA
+---------------------------------------------------------------------
+
+  En https://www.pythonanywhere.com -> "Pricing & signup" ->
+  "Create a Beginner account" (gratis). Confirmen el correo.
+
+
+---------------------------------------------------------------------
+2. DESCARGAR EL CÓDIGO Y PREPARAR EL ENTORNO
+---------------------------------------------------------------------
+
+  En el panel: "Consoles" -> "Bash". En esa consola:
+
+        git clone https://github.com/guillermolopez81/petcare.git
+        cd petcare
+        python3.12 -m venv venv
+        source venv/bin/activate
+        pip install -r requirements.txt
+
+  Generar la clave secreta (copien el resultado, se usa en el paso 3):
+
+        python -c "import secrets; print(secrets.token_urlsafe(50))"
+
+
+---------------------------------------------------------------------
+3. CREAR LA APLICACIÓN WEB
+---------------------------------------------------------------------
+
+  Pestaña "Web" -> "Add a new web app" -> Next ->
+  "Manual configuration" (NO escoger "Django") -> Python 3.12 -> Next.
+
+  En la misma pestaña "Web" llenar:
+
+    Source code:      /home/USUARIO/petcare
+    Working directory: /home/USUARIO/petcare
+    Virtualenv:       /home/USUARIO/petcare/venv
+
+    Static files (sección "Static files"):
+        URL:        /static/
+        Directory:  /home/USUARIO/petcare/staticfiles
+
+    Security: activar "Force HTTPS".
+
+  Abrir el enlace "WSGI configuration file"
+  (/var/www/USUARIO_pythonanywhere_com_wsgi.py), BORRAR todo lo que
+  trae y pegar esto, con la clave del paso 2 y una clave nueva para
+  el administrador:
+
+        import os
+        import sys
+
+        ruta = '/home/USUARIO/petcare'
+        if ruta not in sys.path:
+            sys.path.insert(0, ruta)
+
+        os.environ['DJANGO_SETTINGS_MODULE'] = 'petcare.settings'
+        os.environ['DJANGO_DEBUG'] = '0'
+        os.environ['DJANGO_SECRET_KEY'] = 'PEGAR_AQUI_LA_CLAVE_DEL_PASO_2'
+        os.environ['DJANGO_ALLOWED_HOSTS'] = 'USUARIO.pythonanywhere.com'
+
+        from django.core.wsgi import get_wsgi_application
+        application = get_wsgi_application()
+
+  Guardar ("Save").
+
+  IMPORTANTE: la clave secreta y la clave del administrador NO se
+  suben a GitHub. Solo viven en ese archivo y en la consola.
+
+
+---------------------------------------------------------------------
+4. BASE DE DATOS, ESTILOS Y DATOS DE EJEMPLO
+---------------------------------------------------------------------
+
+  Volver a la consola Bash (dentro de ~/petcare con el venv activo).
+  Las mismas variables del WSGI se ponen en la consola para que los
+  comandos trabajen en modo servidor:
+
+        export DJANGO_DEBUG=0
+        export DJANGO_SECRET_KEY='LA_MISMA_CLAVE_DEL_PASO_2'
+        export DJANGO_ALLOWED_HOSTS=USUARIO.pythonanywhere.com
+        export PETCARE_CLAVE_ADMIN='UNA_CLAVE_NUEVA_PARA_EL_ADMIN'
+
+        python manage.py migrate
+        python manage.py collectstatic --noinput
+        python manage.py cargar_datos_demo
+
+  El administrador admin@yao.com queda con la clave de
+  PETCARE_CLAVE_ADMIN (no con la del LEEME, que es pública). Los demás
+  usuarios de ejemplo (dueños y proveedores) conservan las claves del
+  LEEME para que la profesora pueda probar la aplicación.
+
+
+---------------------------------------------------------------------
+5. ENCENDER Y COMPROBAR
+---------------------------------------------------------------------
+
+  Pestaña "Web" -> botón verde "Reload USUARIO.pythonanywhere.com".
+
+  Abrir https://USUARIO.pythonanywhere.com y comprobar:
+    - Sale la pantalla de inicio de sesión con colores (estilos OK).
+    - Entrar con actividad3@yo.com y pedir una cita.
+    - Entrar con vet.amigos@yo.com y aceptarla.
+    - https://USUARIO.pythonanywhere.com/admin/ con admin@yao.com y la
+      clave nueva.
+
+  Si sale "Something went wrong": pestaña "Web" -> "Error log"
+  (la última línea dice qué falló).
+
+
+---------------------------------------------------------------------
+6. ACTUALIZAR CUANDO HAYA CAMBIOS EN GITHUB
+---------------------------------------------------------------------
+
+  En la consola Bash:
+
+        cd ~/petcare
+        source venv/bin/activate
+        git pull
+        export DJANGO_DEBUG=0 DJANGO_SECRET_KEY='...' DJANGO_ALLOWED_HOSTS=USUARIO.pythonanywhere.com
+        python manage.py migrate
+        python manage.py collectstatic --noinput
+
+  Y en la pestaña "Web" -> "Reload".
+
+
+---------------------------------------------------------------------
+7. A TENER EN CUENTA (cuenta gratuita)
+---------------------------------------------------------------------
+
+  - La cuenta gratuita apaga la aplicación si nadie la renueva: en la
+    pestaña "Web" aparece la fecha de vencimiento y un botón para
+    extenderla. Revisarlo antes de la entrega y de la sustentación.
+  - Los correos de recordatorio siguen saliendo en la consola: la
+    cuenta gratuita no permite enviar correo por SMTP externo.
+  - La base de datos es el archivo db.sqlite3 del servidor. Para dejar
+    los datos como al principio: python manage.py cargar_datos_demo
+    (con las variables del paso 4).
