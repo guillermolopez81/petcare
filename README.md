@@ -77,7 +77,7 @@ coverage run manage.py test
 coverage report
 ```
 
-Son 10 pruebas y todas pasan. La cobertura está en 98 % y el mínimo que pusimos es 85 %.
+Son 11 pruebas y todas pasan. La cobertura está en 97 % y el mínimo que pusimos es 85 %.
 
 Cada vez que se sube algo a GitHub se corren solas las pruebas en la pestaña Actions.
 
