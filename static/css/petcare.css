@@ -1,7 +1,7 @@
 /* Estilos de PetCare */
 :root {
-  --verde: #0f8b78;
-  --verde-oscuro: #0a6b5c;
+  --verde: #0f766e;
+  --verde-oscuro: #115e59;
   --verde-claro: #e6f6f2;
   --menta: #c9f0e5;
   --durazno: #ffb48a;
@@ -98,7 +98,7 @@ a:hover { color: var(--verde-oscuro); }
   background: var(--verde);
   border: 1px solid var(--verde);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(15, 139, 120, .25);
+  box-shadow: 0 6px 16px rgba(15, 118, 110, .25);
 }
 .btn-verde:hover { background: var(--verde-oscuro); color: #fff; transform: translateY(-1px); }
 .btn-borde {
@@ -153,7 +153,7 @@ a:hover { color: var(--verde-oscuro); }
   border-radius: 24px;
   padding: 2.2rem;
   color: #fff;
-  background: linear-gradient(120deg, #0a6b5c 0%, #0f8b78 55%, #3fbf9f 100%);
+  background: linear-gradient(120deg, #115e59 0%, #0f766e 55%, #1f8f80 100%);
 }
 .portada::after {
   content: "🐾";
@@ -292,7 +292,7 @@ a:hover { color: var(--verde-oscuro); }
   outline: none;
   background: #fff;
   border-color: var(--verde);
-  box-shadow: 0 0 0 4px rgba(15, 139, 120, .12);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, .12);
 }
 .formulario .helptext,
 .formulario ul { font-size: .75rem; color: var(--gris); }
@@ -312,7 +312,7 @@ a:hover { color: var(--verde-oscuro); }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(150deg, #0a6b5c, #0f8b78 60%, #3fbf9f);
+  background: linear-gradient(150deg, #115e59, #0f766e 60%, #1f8f80);
 }
 .acceso-lado::after {
   content: "🐾";
