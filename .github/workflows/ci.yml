@@ -1,12 +1,10 @@
 # Integracion continua de PetCare
-# En cada push o pull request corre las pruebas y valida la cobertura minima del 85 %.
+# En cada push o pull request (de cualquier rama) corre las pruebas y valida la cobertura minima del 85 %.
 name: CI PetCare
 
 on:
   push:
-    branches: [main, develop]
   pull_request:
-    branches: [main, develop]
   # permite ejecutarlo a mano desde la pestana Actions
   workflow_dispatch:
 
