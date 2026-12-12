@@ -90,4 +90,6 @@ Cada uno trabaja en su rama y luego se une a main con un pull request.
 
 ## Página publicada
 
-Pendiente.
+https://petcareibero.pythonanywhere.com
+
+La subimos en PythonAnywhere. Los pasos están en DESPLIEGUE.txt.
